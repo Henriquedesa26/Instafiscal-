@@ -5,20 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>InstaFiscal • Feed de Estudo</title>
+  <title>InstaFiscal</title>
   <style>
     :root {
-      --bg: #0b0d12;
-      --card-bg: #141821;
-      --border: #232938;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent-teoria: #38bdf8;
-      --accent-comentada: #f59e0b;
-      --accent-quiz: #a855f7;
-      --accent-revisao: #10b981;
-      --success: #22c55e;
-      --danger: #ef4444;
+      --bg: #000000;
+      --surface: #121212;
+      --border: #262626;
+      --text: #f5f5f5;
+      --muted: #a8a8a8;
+      --ig-gradient: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      --blue: #0095f6;
+      --green: #22c55e;
+      --red: #ef4444;
     }
 
     * {
@@ -26,153 +24,228 @@
       margin: 0;
       padding: 0;
       -webkit-tap-highlight-color: transparent;
+      user-select: none;
     }
 
     body {
-      background-color: var(--bg);
+      background: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       height: 100dvh;
+      display: flex;
+      flex-direction: column;
       overflow: hidden;
-      display: flex;
-      flex-direction: column;
     }
 
-    header {
-      background: rgba(11, 13, 18, 0.95);
+    /* TOPO INSTAGRAM */
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 16px;
       border-bottom: 1px solid var(--border);
-      padding: 10px 14px;
-      z-index: 10;
-      flex-shrink: 0;
+      background: #000;
+      z-index: 20;
     }
 
-    .top-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-
-    .logo {
+    .brand {
+      font-size: 1.35rem;
       font-weight: 800;
-      font-size: 1.05rem;
-      letter-spacing: -0.5px;
-      background: linear-gradient(90deg, #38bdf8, #a855f7);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.6px;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
-    .contador {
-      font-size: 0.78rem;
-      color: var(--muted);
-      background: var(--card-bg);
+    .top-stats {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .streak-pill {
+      background: #1c1c1e;
+      border: 1px solid #2c2c2e;
       padding: 4px 10px;
       border-radius: 99px;
-      border: 1px solid var(--border);
-    }
-
-    .stories-bar {
       display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-
-    .stories-bar::-webkit-scrollbar {
-      display: none;
-    }
-
-    .story-pill {
-      padding: 6px 14px;
-      border-radius: 99px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      background: var(--card-bg);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.2s;
-    }
-
-    .story-pill.active {
-      background: #f1f5f9;
-      color: #0b0d12;
-      border-color: #f1f5f9;
-    }
-
-    main#feed {
-      flex: 1;
-      overflow-y: scroll;
-      scroll-snap-type: y mandatory;
-      scroll-behavior: smooth;
-      scrollbar-width: none;
-    }
-
-    main#feed::-webkit-scrollbar {
-      display: none;
-    }
-
-    .card-wrapper {
-      height: 100%;
-      width: 100%;
-      scroll-snap-align: start;
-      scroll-snap-stop: always;
-      padding: 14px;
-      display: flex;
-      justify-content: center;
       align-items: center;
+      gap: 4px;
     }
 
-    .card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      width: 100%;
-      max-width: 480px;
-      height: 100%;
-      padding: 20px;
+    /* BARRA DE STORIES (BOLINHAS COM ARO DEGRADÊ) */
+    .stories-container {
+      display: flex;
+      gap: 14px;
+      padding: 12px 14px;
+      overflow-x: auto;
+      border-bottom: 1px solid var(--border);
+      background: #000;
+      flex-shrink: 0;
+      scrollbar-width: none;
+    }
+    .stories-container::-webkit-scrollbar { display: none; }
+
+    .story-item {
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      overflow-y: auto;
-      position: relative;
-    }
-
-    .card-header {
-      display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
+      gap: 6px;
+      cursor: pointer;
+      flex-shrink: 0;
+      width: 68px;
     }
 
-    .badge-materia {
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: #fff;
-      background: #232938;
-      padding: 4px 10px;
-      border-radius: 6px;
+    .story-ring {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      padding: 2.5px;
+      background: var(--ig-gradient);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s;
+    }
+    .story-item:active .story-ring { transform: scale(0.93); }
+    .story-ring.seen { background: #363636; }
+
+    .story-avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #18181b;
+      border: 2.5px solid #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
     }
 
-    .badge-tipo {
-      font-size: 0.75rem;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 6px;
+    .story-label {
+      font-size: 0.72rem;
+      color: var(--text);
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      width: 100%;
     }
 
-    .tipo-teoria .badge-tipo { background: rgba(56, 189, 248, 0.15); color: var(--accent-teoria); }
-    .tipo-comentada .badge-tipo { background: rgba(245, 158, 11, 0.15); color: var(--accent-comentada); }
-    .tipo-quiz .badge-tipo { background: rgba(168, 85, 247, 0.15); color: var(--accent-quiz); }
-    .tipo-revisao .badge-tipo { background: rgba(16, 185, 129, 0.15); color: var(--accent-revisao); }
-
-    .card-body {
+    /* FEED SCROLLÁVEL */
+    .feed-scroll {
       flex: 1;
+      overflow-y: auto;
+      padding-bottom: 70px;
+      scrollbar-width: none;
+    }
+    .feed-scroll::-webkit-scrollbar { display: none; }
+
+    /* POST DO INSTAGRAM */
+    .ig-post {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 6px;
+      background: #000;
+    }
+
+    .post-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+    }
+
+    .post-user {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mini-ring {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      padding: 1.5px;
+      background: var(--ig-gradient);
+    }
+    .mini-avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #18181b;
+      border: 1.5px solid #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+    }
+
+    .user-meta {
+      display: flex;
+      flex-direction: column;
+    }
+    .username {
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .verified {
+      color: var(--blue);
+      font-size: 0.85rem;
+    }
+    .post-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    /* ÁREA DO CARD / CARROSSEL */
+    .post-media {
+      position: relative;
+      background: linear-gradient(145deg, #16181f 0%, #0d0f14 100%);
+      border-top: 1px solid #1f222c;
+      border-bottom: 1px solid #1f222c;
+      min-height: 330px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 20px 18px;
+      overflow: hidden;
+    }
+
+    /* Coração gigante no duplo toque */
+    .heart-burst {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      font-size: 5rem;
+      pointer-events: none;
+      opacity: 0;
+      transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.35s;
+      z-index: 15;
+      filter: drop-shadow(0 4px 20px rgba(0,0,0,0.6));
+    }
+    .heart-burst.pop {
+      transform: translate(-50%, -50%) scale(1.1);
+      opacity: 1;
+    }
+
+    /* CARROSSEL HORIZONTAL DENTRO DO POST */
+    .carousel-track {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      gap: 12px;
+    }
+    .carousel-track::-webkit-scrollbar { display: none; }
+
+    .carousel-slide {
+      flex: 0 0 100%;
+      scroll-snap-align: center;
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -180,318 +253,844 @@
       line-height: 1.5;
     }
 
-    .card-title {
-      font-size: 1.2rem;
+    .slide-pill {
+      align-self: flex-start;
+      font-size: 0.72rem;
       font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(255,255,255,0.08);
+      color: #e4e4e7;
+    }
+
+    .post-title {
+      font-size: 1.18rem;
+      font-weight: 800;
       line-height: 1.3;
       color: #fff;
     }
 
-    .card-subtitle {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-top: -6px;
-    }
-
     .box-destaque {
-      background: rgba(255, 255, 255, 0.03);
-      border-left: 3px solid var(--accent-teoria);
+      background: rgba(255,255,255,0.04);
+      border-left: 3px solid var(--blue);
       padding: 10px 12px;
       border-radius: 0 8px 8px 0;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
 
     .enunciado-box {
-      background: rgba(245, 158, 11, 0.07);
-      border: 1px solid rgba(245, 158, 11, 0.25);
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.3);
       padding: 12px;
       border-radius: 10px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: #fde68a;
     }
 
-    .analise-box ul, .resposta-box ul, .resposta-box ol {
-      padding-left: 18px;
-      margin-top: 6px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
+    /* QUIZ ESTILO STICKER DO INSTAGRAM */
+    .ig-quiz-card {
+      background: #1c1c1e;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #2c2c2e;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
     }
 
-    .bizu-footer {
-      margin-top: 14px;
-      background: rgba(56, 189, 248, 0.08);
-      border: 1px dashed rgba(56, 189, 248, 0.35);
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 0.84rem;
-      color: #bae6fd;
+    .ig-quiz-header {
+      background: linear-gradient(90deg, #833ab4, #fd1d1d, #fcb045);
+      padding: 14px 16px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: #fff;
+      line-height: 1.35;
     }
 
-    .opcoes-lista {
+    .ig-quiz-options {
+      padding: 12px;
       display: flex;
       flex-direction: column;
+      gap: 8px;
+    }
+
+    .ig-opt {
+      display: flex;
+      align-items: center;
       gap: 10px;
-      margin-top: 4px;
-    }
-
-    .opcao-btn {
-      text-align: left;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 12px 14px;
-      border-radius: 12px;
-      font-size: 0.9rem;
-      cursor: pointer;
-      transition: all 0.2s;
-      line-height: 1.4;
-    }
-
-    .opcao-btn:active {
-      transform: scale(0.98);
-    }
-
-    .opcao-btn.correta {
-      background: rgba(34, 197, 94, 0.18);
-      border-color: var(--success);
-      color: #bbf7d0;
+      background: #2c2c2e;
+      border: 1.5px solid #3a3a3c;
+      color: #fff;
+      padding: 10px 12px;
+      border-radius: 99px;
+      font-size: 0.86rem;
       font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.1s, background 0.2s;
+    }
+    .ig-opt:active { transform: scale(0.97); }
+
+    .opt-letter {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #1c1c1e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      flex-shrink: 0;
     }
 
-    .opcao-btn.errada {
-      background: rgba(239, 68, 68, 0.18);
-      border-color: var(--danger);
+    .ig-opt.correct {
+      background: rgba(34, 197, 94, 0.22);
+      border-color: var(--green);
+      color: #bbf7d0;
+    }
+    .ig-opt.correct .opt-letter { background: var(--green); color: #000; }
+
+    .ig-opt.wrong {
+      background: rgba(239, 68, 68, 0.22);
+      border-color: var(--red);
       color: #fecaca;
     }
+    .ig-opt.wrong .opt-letter { background: var(--red); color: #fff; }
 
-    .feedback-quiz {
+    .ig-quiz-fb {
       display: none;
-      margin-top: 8px;
+      padding: 10px 14px 14px;
+      font-size: 0.83rem;
+      color: #d4d4d8;
+      border-top: 1px solid #2c2c2e;
+      line-height: 1.45;
+    }
+
+    /* FLASHCARD REVISÃO */
+    .btn-flip {
+      background: var(--blue);
+      color: #fff;
+      border: none;
       padding: 12px;
       border-radius: 10px;
-      background: rgba(168, 85, 247, 0.12);
-      border: 1px solid rgba(168, 85, 247, 0.3);
-      font-size: 0.86rem;
-      color: #e9d5ff;
-    }
-
-    .pergunta-revisao {
-      background: rgba(16, 185, 129, 0.08);
-      border: 1px solid rgba(16, 185, 129, 0.25);
-      padding: 16px;
-      border-radius: 12px;
-      font-size: 1rem;
-      font-weight: 500;
-      color: #d1fae5;
-    }
-
-    .btn-revelar {
-      background: var(--accent-revisao);
-      color: #052e16;
-      border: none;
-      padding: 13px;
-      border-radius: 12px;
       font-weight: 700;
-      font-size: 0.95rem;
-      cursor: pointer;
-      margin-top: 6px;
-    }
-
-    .resposta-box {
-      display: none;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
-      padding: 14px;
-      border-radius: 12px;
       font-size: 0.9rem;
+      cursor: pointer;
     }
 
-    .card-actions {
+    /* BARRA DE AÇÕES INFERIOR DO POST */
+    .post-actions {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-top: 12px;
-      margin-top: 12px;
-      border-top: 1px solid var(--border);
-      font-size: 0.8rem;
-      color: var(--muted);
+      padding: 10px 14px 6px;
     }
 
-    .btn-check {
-      background: transparent;
-      border: 1px solid var(--border);
+    .actions-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .icon-btn {
+      background: none;
+      border: none;
       color: var(--text);
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 0.8rem;
+      font-size: 1.45rem;
+      cursor: pointer;
+      padding: 2px;
+      transition: transform 0.15s;
+    }
+    .icon-btn:active { transform: scale(1.25); }
+
+    .carousel-dots {
+      display: flex;
+      gap: 5px;
+    }
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #3f3f46;
+    }
+    .dot.active { background: var(--blue); }
+
+    .post-caption {
+      padding: 0 14px;
+      font-size: 0.84rem;
+      line-height: 1.4;
+      color: #e4e4e7;
+    }
+    .post-caption strong { color: #fff; }
+
+    /* MENU INFERIOR FIXO */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 54px;
+      background: #000;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      z-index: 25;
+    }
+
+    .nav-tab {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.75rem;
       font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
       cursor: pointer;
     }
+    .nav-tab.active { color: #fff; }
+    .nav-tab span.ico { font-size: 1.25rem; }
 
-    .btn-check.done {
-      background: rgba(34, 197, 94, 0.15);
-      border-color: var(--success);
-      color: var(--success);
+    /* MODAL FULLSCREEN DE STORIES */
+    .story-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #09090b;
+      z-index: 100;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 12px 14px 24px;
+    }
+    .story-modal.open { display: flex; }
+
+    .story-progress-bars {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 10px;
+    }
+    .sp-bar {
+      flex: 1;
+      height: 3px;
+      background: rgba(255,255,255,0.25);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .sp-fill {
+      height: 100%;
+      width: 0%;
+      background: #fff;
+    }
+
+    .story-top-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 105;
+    }
+
+    .story-content-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      z-index: 102;
+      padding: 10px 4px;
+    }
+
+    /* Zonas de toque invisíveis esquerda/direita nos Stories */
+    .tap-left, .tap-right {
+      position: absolute;
+      top: 60px;
+      bottom: 80px;
+      width: 30%;
+      z-index: 101;
+    }
+    .tap-left { left: 0; }
+    .tap-right { right: 0; }
+
+    .close-story {
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 1.6rem;
+      cursor: pointer;
+      padding: 4px 8px;
     }
   </style>
 </head>
 <body>
 
-  <header>
-    <div class="top-row">
-      <div class="logo">InstaFiscal</div>
-      <div class="contador" id="contador">0 / 0 revisados</div>
+  <!-- TOPO -->
+  <header class="top-nav">
+    <div class="brand">InstaFiscal</div>
+    <div class="top-stats">
+      <div class="streak-pill" id="streakDisplay">🔥 0 acertos</div>
     </div>
-    <div class="stories-bar" id="storiesBar"></div>
   </header>
 
-  <main id="feed"></main>
+  <!-- BARRA DE STORIES -->
+  <section class="stories-container" id="storiesRow"></section>
+
+  <!-- FEED PRINCIPAL -->
+  <main class="feed-scroll" id="feedContainer"></main>
+
+  <!-- BARRA INFERIOR -->
+  <nav class="bottom-bar">
+    <button class="nav-tab active" id="tabHome" onclick="mudarAba('home')">
+      <span class="ico">🏠</span>
+      <span>Feed</span>
+    </button>
+    <button class="nav-tab" id="tabTecnicas" onclick="mudarAba('tecnicas')">
+      <span class="ico">🧠</span>
+      <span>Técnicas</span>
+    </button>
+    <button class="nav-tab" id="tabSalvos" onclick="mudarAba('salvos')">
+      <span class="ico">🔖</span>
+      <span>Salvos</span>
+    </button>
+  </nav>
+
+  <!-- TELA FULLSCREEN DE STORIES -->
+  <div class="story-modal" id="storyModal">
+    <div>
+      <div class="story-progress-bars" id="storyBars"></div>
+      <div class="story-top-info">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span id="storyModalIcon" style="font-size:1.3rem;">⚡</span>
+          <strong id="storyModalTitle" style="font-size:0.9rem;">Quiz Rápido</strong>
+        </div>
+        <button class="close-story" onclick="fecharStory()">✕</button>
+      </div>
+    </div>
+
+    <div class="tap-left" onclick="navStory(-1)"></div>
+    <div class="tap-right" onclick="navStory(1)"></div>
+
+    <div class="story-content-area" id="storyBody"></div>
+
+    <div style="text-align:center;font-size:0.75rem;color:#71717a;">
+      Toque nas bordas para avançar ou voltar
+    </div>
+  </div>
 
   <script src="dados.js"></script>
   <script>
-    const feedEl = document.getElementById("feed");
-    const storiesBarEl = document.getElementById("storiesBar");
-    const contadorEl = document.getElementById("contador");
+    // CARDS NATIVOS DE TÉCNICAS DE ESTUDO (Para quebrar a monotonia no Feed e nos Stories)
+    const TECNICAS_ESTUDO = [
+      {
+        id: 901,
+        materia: "Técnicas",
+        tipo: "teoria",
+        tag: "Método de Estudo • Retenção",
+        titulo: "Regra dos 3 Minutos Antes de Dormir",
+        subtitulo: "Como consolidar memória de longo prazo sem abrir PDF",
+        conteudo: `
+          <div class="box-destaque">
+            <strong>O Mecanismo:</strong> O hipocampo consolida durante o sono profundo o que foi acessado nos últimos minutos de vigília.
+          </div>
+          <div class="box-destaque">
+            <strong>Na Prática:</strong> Antes de apagar a luz, tente lembrar de olhos fechados <strong>3 exceções de lei seca</strong> ou <strong>3 fórmulas</strong> que você viu hoje. Se travar, olhe apenas aquele ponto.
+          </div>
+        `,
+        bizu: "Recordação ativa sem consulta gera 3x mais retenção do que reler grifos."
+      },
+      {
+        id: 902,
+        materia: "Técnicas",
+        tipo: "quiz",
+        tag: "Quiz de Estratégia • Pós-Prova",
+        titulo: "O que fazer ao errar uma questão por falta de atenção?",
+        pergunta: "Você sabia a teoria, mas errou a questão porque não leu o 'EXCETO' no enunciado da FGV. Qual a atitude mais eficiente?",
+        alternativas: [
+          "Ignorar o erro e seguir para a próxima, pois a matéria já está dominada.",
+          "Reler todo o PDF da aula para garantir que não esqueceu nada.",
+          "Criar uma regra de marcação física (circular o comando negativo) e anotar no caderno de erros.",
+          "Fazer mais 100 questões seguidas do mesmo assunto hoje."
+        ],
+        correta: 2,
+        explicacao: "Gabarito: C. Erro de execução se corrige com trava mecânica na leitura do enunciado, não com releitura passiva de teoria."
+      },
+      {
+        id: 903,
+        materia: "Técnicas",
+        tipo: "revisao",
+        tag: "Check-in de Estudo • Pareto",
+        titulo: "Estudo Reverso em Reta Final",
+        perguntaFrente: "Quando aplicar o Estudo Reverso (começar pelas questões antes de ler a teoria) e qual o percentual de acerto que libera você para avançar?",
+        respostaVerso: `
+          <p><strong>Quando usar:</strong> Em tópicos que você já teve contato prévio ou em revisões de ciclo avançado.</p>
+          <p><strong>Régua de Corte:</strong></p>
+          <ul style="padding-left:18px;margin-top:6px;">
+            <li><strong>Acima de 80%:</strong> Não leia o PDF inteiro; revise apenas os comentários das questões que errou.</li>
+            <li><strong>Abaixo de 65%:</strong> Volte para a teoria focada apenas nos subtópicos onde concentrou os erros.</li>
+          </ul>
+        `
+      }
+    ];
 
-    let materiaAtual = "Todas";
-    let concluidos = new Set(JSON.parse(localStorage.getItem("instafiscal_done") || "[]"));
+    // STORIES INTERATIVOS NO TOPO
+    const STORIES_DATA = [
+      {
+        id: "quiz_relampago",
+        nome: "Quiz Relâmpago",
+        icone: "⚡",
+        slides: [
+          {
+            tipo: "quiz",
+            pergunta: "⚡ QUIZ 15s: Qual tributo tem alíquota-teste de 0,1% em 2026 na Reforma Tributária?",
+            opcoes: ["CBS (União)", "IBS (Estados/Municípios)", "Imposto Seletivo", "IPI Residual"],
+            correta: 1,
+            nota: "IBS = 0,1% | CBS = 0,9% em 2026!"
+          },
+          {
+            tipo: "quiz",
+            pergunta: "⚡ QUIZ 15s: Alterar o prazo de recolhimento do IPVA exige anterioridade?",
+            opcoes: ["Sim, anual e nonagesimal", "Apenas nonagesimal", "Não se sujeita à anterioridade (SV 50)", "Apenas anual"],
+            correta: 2,
+            nota: "Súmula Vinculante 50 do STF: alteração de prazo de pagamento vale de imediato."
+          }
+        ]
+      },
+      {
+        id: "tecnicas_story",
+        nome: "Técnicas 🧠",
+        icone: "🧠",
+        slides: [
+          {
+            tipo: "dica",
+            titulo: "Técnica Feynman em 40 segundos",
+            texto: "Se você não consegue explicar uma exceção tributária em 2 frases simples sem olhar o caderno, você ainda não dominou — apenas reconheceu o texto.",
+            acao: "Tente explicar agora em voz baixa a diferença entre Imunidade e Isenção."
+          },
+          {
+            tipo: "quiz",
+            pergunta: "🧠 QUAL MELHOR HORÁRIO PARA REVISÃO RÁPIDA?",
+            opcoes: ["Substituindo o bloco principal de teoria", "Nos intervalos mortos (fila, deslocamento)", "Quando estiver com sono profundo", "Durante a resolução de simulado"],
+            correta: 1,
+            nota: "Use o InstaFiscal para transformar tempo morto de celular em retenção ativa!"
+          }
+        ]
+      },
+      {
+        id: "tributario_story",
+        nome: "Tributário",
+        icone: "⚖️",
+        slides: [
+          {
+            tipo: "dica",
+            titulo: "Pegadinha Mortal: IR vs. IPI",
+            texto: "IR espera o ano seguinte (respeita anualidade), mas NÃO espera 90 dias (exceção à noventena).\n\nIPI vale no mesmo ano (exceção à anualidade), mas ESPERA 90 dias!",
+            acao: "Nunca coloque IR e IPI no mesmo balaio de exceções."
+          },
+          {
+            tipo: "quiz",
+            pergunta: "⚖️ Moeda estrangeira no lançamento (Art. 143 CTN): usa o câmbio de qual dia?",
+            opcoes: ["Do dia do lançamento", "Do dia do pagamento", "Do dia do fato gerador", "Do último dia do mês"],
+            correta: 2,
+            nota: "Art. 143 CTN: câmbio do dia da ocorrência do FATO GERADOR."
+          }
+        ]
+      },
+      {
+        id: "revisao_story",
+        nome: "Revisão 1min",
+        icone: "🎯",
+        slides: [
+          {
+            tipo: "dica",
+            titulo: "Câmbio Mental: Lançar ≠ Recolher",
+            texto: "• Fisco LANÇA (constitui o crédito)\n• Contribuinte RECOLHE (paga)\n• Banco/Estado ARRECADA (recebe)",
+            acao: "O Cebraspe adora inverter esses três verbos!"
+          }
+        ]
+      }
+    ];
 
-    function salvarProgresso() {
-      localStorage.setItem("instafiscal_done", JSON.stringify([...concluidos]));
-      atualizarContador();
+    // Estado salvo no celular
+    let likes = new Set(JSON.parse(localStorage.getItem("ig_likes") || "[]"));
+    let salvos = new Set(JSON.parse(localStorage.getItem("ig_salvos") || "[]"));
+    let acertos = parseInt(localStorage.getItem("ig_acertos") || "0", 10);
+    let storiesVistos = new Set(JSON.parse(localStorage.getItem("ig_stories_seen") || "[]"));
+    let abaAtual = "home";
+
+    // Mistura os cards de estudo com técnicas de estudo intercaladas a cada 3 posts
+    function montarListaFeed() {
+      const base = typeof CARDS_ESTUDO !== "undefined" ? [...CARDS_ESTUDO] : [];
+      const misturado = [];
+      let idxTec = 0;
+
+      base.forEach((item, i) => {
+        misturado.push(item);
+        if ((i + 1) % 3 === 0 && idxTec < TECNICAS_ESTUDO.length) {
+          misturado.push(TECNICAS_ESTUDO[idxTec++]);
+        }
+      });
+      while (idxTec < TECNICAS_ESTUDO.length) {
+        misturado.push(TECNICAS_ESTUDO[idxTec++]);
+      }
+      return misturado;
     }
 
-    function atualizarContador() {
-      contadorEl.textContent = `${concluidos.size} / ${CARDS_ESTUDO.length} concluídos`;
+    const TODOS_POSTS = montarListaFeed();
+
+    function atualizarStreak() {
+      document.getElementById("streakDisplay").textContent = `🔥 ${acertos} acertos`;
+      localStorage.setItem("ig_acertos", acertos.toString());
     }
 
-    function renderStories() {
-      const materias = ["Todas", ...new Set(CARDS_ESTUDO.map(c => c.materia))];
-      storiesBarEl.innerHTML = materias.map(mat => `
-        <button class="story-pill ${mat === materiaAtual ? 'active' : ''}" onclick="filtrarMateria('${mat}')">
-          ${mat}
-        </button>
+    function renderStoriesBar() {
+      const row = document.getElementById("storiesRow");
+      row.innerHTML = STORIES_DATA.map((st, idx) => `
+        <div class="story-item" onclick="abrirStory(${idx})">
+          <div class="story-ring ${storiesVistos.has(st.id) ? 'seen' : ''}">
+            <div class="story-avatar">${st.icone}</div>
+          </div>
+          <span class="story-label">${st.nome}</span>
+        </div>
       `).join("");
     }
 
-    function filtrarMateria(mat) {
-      materiaAtual = mat;
-      renderStories();
-      renderFeed();
-      feedEl.scrollTop = 0;
+    function getPerfilInfo(materia) {
+      const mapa = {
+        "Tributário": { user: "direito.tributario", sub: "Área Fiscal • FGV & Cebraspe", ico: "⚖️" },
+        "Contabilidade": { user: "contabilidade.cpc", sub: "Pronunciamentos & Balanços", ico: "📊" },
+        "Auditoria": { user: "auditoria.nbcta", sub: "Normas & Riscos", ico: "🔍" },
+        "TI": { user: "ti.dados", sub: "Banco de Dados & Governança", ico: "💻" },
+        "Técnicas": { user: "alta.performance", sub: "Método de Estudo & Retenção", ico: "🧠" }
+      };
+      return mapa[materia] || { user: materia.toLowerCase(), sub: "Foco Auditor", ico: "🎯" };
     }
 
-    function responderQuiz(cardId, btnEl, idxEscolhido, idxCorreto) {
-      const container = btnEl.parentElement;
-      const botoes = container.querySelectorAll(".opcao-btn");
-      botoes.forEach((b, i) => {
-        b.disabled = true;
-        if (i === idxCorreto) b.classList.add("correta");
-        else if (i === idxEscolhido) b.classList.add("errada");
+    function toggleLike(id, forcarTrue = false) {
+      if (forcarTrue) likes.add(id);
+      else if (likes.has(id)) likes.delete(id);
+      else likes.add(id);
+
+      localStorage.setItem("ig_likes", JSON.stringify([...likes]));
+      const btn = document.getElementById(`like-btn-${id}`);
+      if (btn) btn.textContent = likes.has(id) ? "❤️" : "🤍";
+    }
+
+    function doubleTapPost(id) {
+      toggleLike(id, true);
+      const heart = document.getElementById(`heart-${id}`);
+      if (heart) {
+        heart.classList.add("pop");
+        setTimeout(() => heart.classList.remove("pop"), 650);
+      }
+    }
+
+    function toggleSave(id) {
+      if (salvos.has(id)) salvos.delete(id);
+      else salvos.add(id);
+      localStorage.setItem("ig_salvos", JSON.stringify([...salvos]));
+      const btn = document.getElementById(`save-btn-${id}`);
+      if (btn) btn.textContent = salvos.has(id) ? "🔖" : "📑";
+      if (abaAtual === "salvos") renderFeed();
+    }
+
+    function responderQuizIG(cardId, el, idxEscolhido, idxCorreto) {
+      const parent = el.parentElement;
+      if (parent.dataset.answered === "1") return;
+      parent.dataset.answered = "1";
+
+      const opts = parent.querySelectorAll(".ig-opt");
+      opts.forEach((o, i) => {
+        if (i === idxCorreto) o.classList.add("correct");
+        else if (i === idxEscolhido) o.classList.add("wrong");
       });
 
-      const feedback = document.getElementById(`fb-${cardId}`);
-      if (feedback) feedback.style.display = "block";
-      marcarConcluido(cardId, true);
+      if (idxEscolhido === idxCorreto) {
+        acertos++;
+        atualizarStreak();
+        toggleLike(cardId, true);
+      }
+
+      const fb = document.getElementById(`qfb-${cardId}`);
+      if (fb) fb.style.display = "block";
     }
 
-    function revelarRevisao(cardId, btnEl) {
-      btnEl.style.display = "none";
-      const resp = document.getElementById(`rev-${cardId}`);
-      if (resp) resp.style.display = "block";
-      marcarConcluido(cardId, true);
+    function revelarFlashIG(cardId, btn) {
+      btn.style.display = "none";
+      const box = document.getElementById(`flash-ans-${cardId}`);
+      if (box) box.style.display = "block";
     }
 
-    function marcarConcluido(cardId, forcarTrue = false) {
-      if (forcarTrue) {
-        concluidos.add(cardId);
-      } else {
-        if (concluidos.has(cardId)) concluidos.delete(cardId);
-        else concluidos.add(cardId);
-      }
-      salvarProgresso();
-      const btn = document.getElementById(`check-${cardId}`);
-      if (btn) {
-        const isDone = concluidos.has(cardId);
-        btn.classList.toggle("done", isDone);
-        btn.textContent = isDone ? "✓ Revisado" : "Marcar como lido";
-      }
+    function atualizarDots(trackEl, cardId) {
+      const idx = Math.round(trackEl.scrollLeft / trackEl.clientWidth);
+      const dots = document.querySelectorAll(`#dots-${cardId} .dot`);
+      dots.forEach((d, i) => d.classList.toggle("active", i === idx));
+    }
+
+    function mudarAba(aba) {
+      abaAtual = aba;
+      document.querySelectorAll(".nav-tab").forEach(t => t.classList.remove("active"));
+      if (aba === "home") document.getElementById("tabHome").classList.add("active");
+      if (aba === "tecnicas") document.getElementById("tabTecnicas").classList.add("active");
+      if (aba === "salvos") document.getElementById("tabSalvos").classList.add("active");
+      renderFeed();
     }
 
     function renderFeed() {
-      const lista = materiaAtual === "Todas"
-        ? CARDS_ESTUDO
-        : CARDS_ESTUDO.filter(c => c.materia === materiaAtual);
+      const container = document.getElementById("feedContainer");
+      let lista = TODOS_POSTS;
 
-      feedEl.innerHTML = lista.map(card => {
-        let corpoHTML = "";
+      if (abaAtual === "tecnicas") {
+        lista = TODOS_POSTS.filter(p => p.materia === "Técnicas");
+      } else if (abaAtual === "salvos") {
+        lista = TODOS_POSTS.filter(p => salvos.has(p.id));
+      }
+
+      if (lista.length === 0) {
+        container.innerHTML = `<div style="padding:40px 20px;text-align:center;color:#71717a;">Nenhum post salvo ainda. Toque em 📑 nos cards importantes para guardar aqui!</div>`;
+        return;
+      }
+
+      container.innerHTML = lista.map(card => {
+        const perfil = getPerfilInfo(card.materia);
+        let mediaHTML = "";
+        let totalSlides = 1;
 
         if (card.tipo === "teoria") {
-          corpoHTML = `
-            <h2 class="card-title">${card.titulo}</h2>
-            ${card.subtitulo ? `<p class="card-subtitle">${card.subtitulo}</p>` : ""}
-            ${card.conteudo}
-            ${card.bizu ? `<div class="bizu-footer"><strong>Bizu de Prova:</strong> ${card.bizu}</div>` : ""}
+          totalSlides = card.bizu ? 2 : 1;
+          mediaHTML = `
+            <div class="carousel-track" onscroll="atualizarDots(this, ${card.id})">
+              <div class="carousel-slide">
+                <span class="slide-pill">${card.tag} • 1/${totalSlides}</span>
+                <h2 class="post-title">${card.titulo}</h2>
+                ${card.conteudo}
+              </div>
+              ${card.bizu ? `
+                <div class="carousel-slide" style="justify-content:center;">
+                  <span class="slide-pill">🎯 Bizu de Prova • 2/2</span>
+                  <div style="background:rgba(0,149,246,0.12);border:1px solid rgba(0,149,246,0.35);padding:18px;border-radius:14px;font-size:1rem;line-height:1.5;color:#bae6fd;">
+                    ${card.bizu}
+                  </div>
+                </div>
+              ` : ""}
+            </div>
           `;
         } else if (card.tipo === "comentada") {
-          corpoHTML = `
-            <h2 class="card-title">${card.titulo}</h2>
-            <div class="enunciado-box">${card.enunciado}</div>
-            <div class="analise-box">${card.analise}</div>
-            ${card.bizu ? `<div class="bizu-footer"><strong>Ponto-chave:</strong> ${card.bizu}</div>` : ""}
+          totalSlides = 2;
+          mediaHTML = `
+            <div class="carousel-track" onscroll="atualizarDots(this, ${card.id})">
+              <div class="carousel-slide">
+                <span class="slide-pill">${card.tag} • 1/2 (Deslize →)</span>
+                <h2 class="post-title">${card.titulo}</h2>
+                <div class="enunciado-box">${card.enunciado}</div>
+              </div>
+              <div class="carousel-slide">
+                <span class="slide-pill">✅ Gabarito & Pegadinha • 2/2</span>
+                <div style="font-size:0.9rem;line-height:1.5;">${card.analise}</div>
+                ${card.bizu ? `<div class="box-destaque" style="margin-top:6px;"><strong>Resumo:</strong> ${card.bizu}</div>` : ""}
+              </div>
+            </div>
           `;
         } else if (card.tipo === "quiz") {
-          const opcoesHTML = card.alternativas.map((alt, idx) => `
-            <button class="opcao-btn" onclick="responderQuiz(${card.id}, this, ${idx}, ${card.correta})">
-              <strong>${String.fromCharCode(65 + idx)})</strong> ${alt}
+          const opcoes = card.alternativas.map((alt, idx) => `
+            <button class="ig-opt" onclick="responderQuizIG(${card.id}, this, ${idx}, ${card.correta})">
+              <span class="opt-letter">${String.fromCharCode(65 + idx)}</span>
+              <span>${alt}</span>
             </button>
           `).join("");
 
-          corpoHTML = `
-            <h2 class="card-title">${card.titulo}</h2>
-            <p>${card.pergunta}</p>
-            <div class="opcoes-lista">${opcoesHTML}</div>
-            <div class="feedback-quiz" id="fb-${card.id}">${card.explicacao}</div>
+          mediaHTML = `
+            <div class="ig-quiz-card">
+              <div class="ig-quiz-header">${card.pergunta}</div>
+              <div class="ig-quiz-options">${opcoes}</div>
+              <div class="ig-quiz-fb" id="qfb-${card.id}">${card.explicacao}</div>
+            </div>
           `;
         } else if (card.tipo === "revisao") {
-          corpoHTML = `
-            <h2 class="card-title">${card.titulo}</h2>
-            <div class="pergunta-revisao">${card.perguntaFrente}</div>
-            <button class="btn-revelar" onclick="revelarRevisao(${card.id}, this)">Revelar Resposta</button>
-            <div class="resposta-box" id="rev-${card.id}">${card.respostaVerso}</div>
+          mediaHTML = `
+            <div class="carousel-slide">
+              <span class="slide-pill">${card.tag}</span>
+              <h2 class="post-title">${card.titulo}</h2>
+              <div style="background:#1c1c1e;padding:16px;border-radius:12px;border:1px solid #2c2c2e;font-size:0.96rem;">
+                ${card.perguntaFrente}
+              </div>
+              <button class="btn-flip" onclick="revelarFlashIG(${card.id}, this)">Toque para ver a resposta</button>
+              <div id="flash-ans-${card.id}" style="display:none;background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.3);padding:14px;border-radius:12px;font-size:0.88rem;">
+                ${card.respostaVerso}
+              </div>
+            </div>
           `;
         }
 
-        const isDone = concluidos.has(card.id);
+        const dotsHTML = totalSlides > 1
+          ? `<div class="carousel-dots" id="dots-${card.id}">${Array.from({length: totalSlides}).map((_, i) => `<span class="dot ${i===0?'active':''}"></span>`).join("")}</div>`
+          : `<div></div>`;
 
         return `
-          <div class="card-wrapper">
-            <article class="card tipo-${card.tipo}">
-              <div>
-                <div class="card-header">
-                  <span class="badge-materia">${card.materia}</span>
-                  <span class="badge-tipo">${card.tag}</span>
-                </div>
-                <div class="card-body">
-                  ${corpoHTML}
+          <article class="ig-post">
+            <div class="post-header">
+              <div class="post-user">
+                <div class="mini-ring"><div class="mini-avatar">${perfil.ico}</div></div>
+                <div class="user-meta">
+                  <div class="username">${perfil.user} <span class="verified">✔</span></div>
+                  <div class="post-sub">${perfil.sub}</div>
                 </div>
               </div>
-              <div class="card-actions">
-                <span>Deslize ↑ para o próximo</span>
-                <button id="check-${card.id}" class="btn-check ${isDone ? 'done' : ''}" onclick="marcarConcluido(${card.id})">
-                  ${isDone ? '✓ Revisado' : 'Marcar como lido'}
-                </button>
+              <span style="font-size:0.72rem;color:#71717a;">${totalSlides > 1 ? 'Arraste →' : ''}</span>
+            </div>
+
+            <div class="post-media" ondblclick="doubleTapPost(${card.id})">
+              <div class="heart-burst" id="heart-${card.id}">❤️</div>
+              ${mediaHTML}
+            </div>
+
+            <div class="post-actions">
+              <div class="actions-left">
+                <button class="icon-btn" id="like-btn-${card.id}" onclick="toggleLike(${card.id})">${likes.has(card.id) ? '❤️' : '🤍'}</button>
+                <button class="icon-btn" onclick="doubleTapPost(${card.id})">⚡</button>
               </div>
-            </article>
-          </div>
+              ${dotsHTML}
+              <button class="icon-btn" id="save-btn-${card.id}" onclick="toggleSave(${card.id})">${salvos.has(card.id) ? '🔖' : '📑'}</button>
+            </div>
+
+            <div class="post-caption">
+              <strong>${perfil.user}</strong> ${card.titulo}
+            </div>
+          </article>
         `;
       }).join("");
     }
 
-    renderStories();
+    // LÓGICA DOS STORIES EM TELA CHEIA
+    let storyAtualIdx = 0;
+    let slideStoryIdx = 0;
+    let storyTimer = null;
+
+    function abrirStory(idx) {
+      storyAtualIdx = idx;
+      slideStoryIdx = 0;
+      const st = STORIES_DATA[idx];
+      storiesVistos.add(st.id);
+      localStorage.setItem("ig_stories_seen", JSON.stringify([...storiesVistos]));
+      renderStoriesBar();
+
+      document.getElementById("storyModal").classList.add("open");
+      renderSlideStory();
+    }
+
+    function fecharStory() {
+      clearInterval(storyTimer);
+      document.getElementById("storyModal").classList.remove("open");
+    }
+
+    function navStory(dir) {
+      const st = STORIES_DATA[storyAtualIdx];
+      slideStoryIdx += dir;
+      if (slideStoryIdx < 0) {
+        if (storyAtualIdx > 0) {
+          storyAtualIdx--;
+          slideStoryIdx = STORIES_DATA[storyAtualIdx].slides.length - 1;
+        } else {
+          slideStoryIdx = 0;
+        }
+      } else if (slideStoryIdx >= st.slides.length) {
+        if (storyAtualIdx < STORIES_DATA.length - 1) {
+          storyAtualIdx++;
+          slideStoryIdx = 0;
+        } else {
+          fecharStory();
+          return;
+        }
+      }
+      renderSlideStory();
+    }
+
+    function responderStoryQuiz(el, idxEsc, idxCor, nota) {
+      clearInterval(storyTimer);
+      const box = el.parentElement;
+      if (box.dataset.done === "1") return;
+      box.dataset.done = "1";
+
+      box.querySelectorAll(".ig-opt").forEach((b, i) => {
+        if (i === idxCor) b.classList.add("correct");
+        else if (i === idxEsc) b.classList.add("wrong");
+      });
+
+      if (idxEsc === idxCor) {
+        acertos++;
+        atualizarStreak();
+      }
+
+      const notaEl = document.getElementById("storyQuizNota");
+      if (notaEl) {
+        notaEl.textContent = nota;
+        notaEl.style.display = "block";
+      }
+      setTimeout(() => navStory(1), 2200);
+    }
+
+    function renderSlideStory() {
+      clearInterval(storyTimer);
+      const st = STORIES_DATA[storyAtualIdx];
+      storiesVistos.add(st.id);
+      localStorage.setItem("ig_stories_seen", JSON.stringify([...storiesVistos]));
+      renderStoriesBar();
+
+      document.getElementById("storyModalIcon").textContent = st.icone;
+      document.getElementById("storyModalTitle").textContent = st.nome;
+
+      const barsEl = document.getElementById("storyBars");
+      barsEl.innerHTML = st.slides.map((_, i) => `
+        <div class="sp-bar"><div class="sp-fill" id="sp-fill-${i}" style="width:${i < slideStoryIdx ? '100%' : '0%'}"></div></div>
+      `).join("");
+
+      const slide = st.slides[slideStoryIdx];
+      const bodyEl = document.getElementById("storyBody");
+
+      if (slide.tipo === "quiz") {
+        bodyEl.innerHTML = `
+          <div class="ig-quiz-card" style="position:relative;z-index:110;">
+            <div class="ig-quiz-header">${slide.pergunta}</div>
+            <div class="ig-quiz-options">
+              ${slide.opcoes.map((o, i) => `
+                <button class="ig-opt" onclick="responderStoryQuiz(this, ${i}, ${slide.correta}, '${slide.nota.replace(/'/g, "\\'")}')">
+                  <span class="opt-letter">${String.fromCharCode(65 + i)}</span>
+                  <span>${o}</span>
+                </button>
+              `).join("")}
+            </div>
+            <div class="ig-quiz-fb" id="storyQuizNota"></div>
+          </div>
+        `;
+      } else {
+        bodyEl.innerHTML = `
+          <div style="background:linear-gradient(135deg,#1e1b4b,#311042);border:1px solid rgba(255,255,255,0.15);padding:24px;border-radius:20px;display:flex;flex-direction:column;gap:14px;">
+            <span style="font-size:0.75rem;font-weight:800;text-transform:uppercase;color:#c084fc;">Pílula Rápida</span>
+            <h2 style="font-size:1.35rem;line-height:1.3;">${slide.titulo}</h2>
+            <p style="font-size:0.98rem;line-height:1.55;white-space:pre-line;color:#f4f4f5;">${slide.texto}</p>
+            <div style="background:rgba(0,0,0,0.35);padding:12px;border-radius:10px;font-size:0.86rem;color:#fde047;">
+              💡 ${slide.acao}
+            </div>
+          </div>
+        `;
+      }
+
+      // Cronômetro de 12 segundos por slide
+      let pct = 0;
+      const fill = document.getElementById(`sp-fill-${slideStoryIdx}`);
+      storyTimer = setInterval(() => {
+        pct += 1;
+        if (fill) fill.style.width = `${pct}%`;
+        if (pct >= 100) {
+          clearInterval(storyTimer);
+          navStory(1);
+        }
+      }, 120);
+    }
+
+    atualizarStreak();
+    renderStoriesBar();
     renderFeed();
-    atualizarContador();
   </script>
 </body>
 </html>
