@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>InstaFiscal • Feed de Estudo</title>
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --card-bg: #141821;
+      --border: #232938;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent-teoria: #38bdf8;
+      --accent-comentada: #f59e0b;
+      --accent-quiz: #a855f7;
+      --accent-revisao: #10b981;
+      --success: #22c55e;
+      --danger: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      height: 100dvh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: rgba(11, 13, 18, 0.95);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      z-index: 10;
+      flex-shrink: 0;
+    }
+
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.5px;
+      background: linear-gradient(90deg, #38bdf8, #a855f7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .contador {
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: var(--card-bg);
+      padding: 4px 10px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+    }
+
+    .stories-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .stories-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .story-pill {
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: var(--card-bg);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .story-pill.active {
+      background: #f1f5f9;
+      color: #0b0d12;
+      border-color: #f1f5f9;
+    }
+
+    main#feed {
+      flex: 1;
+      overflow-y: scroll;
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+    }
+
+    main#feed::-webkit-scrollbar {
+      display: none;
+    }
+
+    .card-wrapper {
+      height: 100%;
+      width: 100%;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      padding: 14px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 480px;
+      height: 100%;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+      position: relative;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .badge-materia {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #fff;
+      background: #232938;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .badge-tipo {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .tipo-teoria .badge-tipo { background: rgba(56, 189, 248, 0.15); color: var(--accent-teoria); }
+    .tipo-comentada .badge-tipo { background: rgba(245, 158, 11, 0.15); color: var(--accent-comentada); }
+    .tipo-quiz .badge-tipo { background: rgba(168, 85, 247, 0.15); color: var(--accent-quiz); }
+    .tipo-revisao .badge-tipo { background: rgba(16, 185, 129, 0.15); color: var(--accent-revisao); }
+
+    .card-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 0.94rem;
+      line-height: 1.5;
+    }
+
+    .card-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: #fff;
+    }
+
+    .card-subtitle {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: -6px;
+    }
+
+    .box-destaque {
+      background: rgba(255, 255, 255, 0.03);
+      border-left: 3px solid var(--accent-teoria);
+      padding: 10px 12px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.9rem;
+    }
+
+    .enunciado-box {
+      background: rgba(245, 158, 11, 0.07);
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      color: #fde68a;
+    }
+
+    .analise-box ul, .resposta-box ul, .resposta-box ol {
+      padding-left: 18px;
+      margin-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .bizu-footer {
+      margin-top: 14px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px dashed rgba(56, 189, 248, 0.35);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      color: #bae6fd;
+    }
+
+    .opcoes-lista {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .opcao-btn {
+      text-align: left;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      line-height: 1.4;
+    }
+
+    .opcao-btn:active {
+      transform: scale(0.98);
+    }
+
+    .opcao-btn.correta {
+      background: rgba(34, 197, 94, 0.18);
+      border-color: var(--success);
+      color: #bbf7d0;
+      font-weight: 600;
+    }
+
+    .opcao-btn.errada {
+      background: rgba(239, 68, 68, 0.18);
+      border-color: var(--danger);
+      color: #fecaca;
+    }
+
+    .feedback-quiz {
+      display: none;
+      margin-top: 8px;
+      padding: 12px;
+      border-radius: 10px;
+      background: rgba(168, 85, 247, 0.12);
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      font-size: 0.86rem;
+      color: #e9d5ff;
+    }
+
+    .pergunta-revisao {
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      padding: 16px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 500;
+      color: #d1fae5;
+    }
+
+    .btn-revelar {
+      background: var(--accent-revisao);
+      color: #052e16;
+      border: none;
+      padding: 13px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    .resposta-box {
+      display: none;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+    }
+
+    .card-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      margin-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .btn-check {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-check.done {
+      background: rgba(34, 197, 94, 0.15);
+      border-color: var(--success);
+      color: var(--success);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="top-row">
+      <div class="logo">InstaFiscal</div>
+      <div class="contador" id="contador">0 / 0 revisados</div>
+    </div>
+    <div class="stories-bar" id="storiesBar"></div>
+  </header>
+
+  <main id="feed"></main>
+
+  <script src="dados.js"></script>
+  <script>
+    const feedEl = document.getElementById("feed");
+    const storiesBarEl = document.getElementById("storiesBar");
+    const contadorEl = document.getElementById("contador");
+
+    let materiaAtual = "Todas";
+    let concluidos = new Set(JSON.parse(localStorage.getItem("instafiscal_done") || "[]"));
+
+    function salvarProgresso() {
+      localStorage.setItem("instafiscal_done", JSON.stringify([...concluidos]));
+      atualizarContador();
+    }
+
+    function atualizarContador() {
+      contadorEl.textContent = `${concluidos.size} / ${CARDS_ESTUDO.length} concluídos`;
+    }
+
+    function renderStories() {
+      const materias = ["Todas", ...new Set(CARDS_ESTUDO.map(c => c.materia))];
+      storiesBarEl.innerHTML = materias.map(mat => `
+        <button class="story-pill ${mat === materiaAtual ? 'active' : ''}" onclick="filtrarMateria('${mat}')">
+          ${mat}
+        </button>
+      `).join("");
+    }
+
+    function filtrarMateria(mat) {
+      materiaAtual = mat;
+      renderStories();
+      renderFeed();
+      feedEl.scrollTop = 0;
+    }
+
+    function responderQuiz(cardId, btnEl, idxEscolhido, idxCorreto) {
+      const container = btnEl.parentElement;
+      const botoes = container.querySelectorAll(".opcao-btn");
+      botoes.forEach((b, i) => {
+        b.disabled = true;
+        if (i === idxCorreto) b.classList.add("correta");
+        else if (i === idxEscolhido) b.classList.add("errada");
+      });
+
+      const feedback = document.getElementById(`fb-${cardId}`);
+      if (feedback) feedback.style.display = "block";
+      marcarConcluido(cardId, true);
+    }
+
+    function revelarRevisao(cardId, btnEl) {
+      btnEl.style.display = "none";
+      const resp = document.getElementById(`rev-${cardId}`);
+      if (resp) resp.style.display = "block";
+      marcarConcluido(cardId, true);
+    }
+
+    function marcarConcluido(cardId, forcarTrue = false) {
+      if (forcarTrue) {
+        concluidos.add(cardId);
+      } else {
+        if (concluidos.has(cardId)) concluidos.delete(cardId);
+        else concluidos.add(cardId);
+      }
+      salvarProgresso();
+      const btn = document.getElementById(`check-${cardId}`);
+      if (btn) {
+        const isDone = concluidos.has(cardId);
+        btn.classList.toggle("done", isDone);
+        btn.textContent = isDone ? "✓ Revisado" : "Marcar como lido";
+      }
+    }
+
+    function renderFeed() {
+      const lista = materiaAtual === "Todas"
+        ? CARDS_ESTUDO
+        : CARDS_ESTUDO.filter(c => c.materia === materiaAtual);
+
+      feedEl.innerHTML = lista.map(card => {
+        let corpoHTML = "";
+
+        if (card.tipo === "teoria") {
+          corpoHTML = `
+            <h2 class="card-title">${card.titulo}</h2>
+            ${card.subtitulo ? `<p class="card-subtitle">${card.subtitulo}</p>` : ""}
+            ${card.conteudo}
+            ${card.bizu ? `<div class="bizu-footer"><strong>Bizu de Prova:</strong> ${card.bizu}</div>` : ""}
+          `;
+        } else if (card.tipo === "comentada") {
+          corpoHTML = `
+            <h2 class="card-title">${card.titulo}</h2>
+            <div class="enunciado-box">${card.enunciado}</div>
+            <div class="analise-box">${card.analise}</div>
+            ${card.bizu ? `<div class="bizu-footer"><strong>Ponto-chave:</strong> ${card.bizu}</div>` : ""}
+          `;
+        } else if (card.tipo === "quiz") {
+          const opcoesHTML = card.alternativas.map((alt, idx) => `
+            <button class="opcao-btn" onclick="responderQuiz(${card.id}, this, ${idx}, ${card.correta})">
+              <strong>${String.fromCharCode(65 + idx)})</strong> ${alt}
+            </button>
+          `).join("");
+
+          corpoHTML = `
+            <h2 class="card-title">${card.titulo}</h2>
+            <p>${card.pergunta}</p>
+            <div class="opcoes-lista">${opcoesHTML}</div>
+            <div class="feedback-quiz" id="fb-${card.id}">${card.explicacao}</div>
+          `;
+        } else if (card.tipo === "revisao") {
+          corpoHTML = `
+            <h2 class="card-title">${card.titulo}</h2>
+            <div class="pergunta-revisao">${card.perguntaFrente}</div>
+            <button class="btn-revelar" onclick="revelarRevisao(${card.id}, this)">Revelar Resposta</button>
+            <div class="resposta-box" id="rev-${card.id}">${card.respostaVerso}</div>
+          `;
+        }
+
+        const isDone = concluidos.has(card.id);
+
+        return `
+          <div class="card-wrapper">
+            <article class="card tipo-${card.tipo}">
+              <div>
+                <div class="card-header">
+                  <span class="badge-materia">${card.materia}</span>
+                  <span class="badge-tipo">${card.tag}</span>
+                </div>
+                <div class="card-body">
+                  ${corpoHTML}
+                </div>
+              </div>
+              <div class="card-actions">
+                <span>Deslize ↑ para o próximo</span>
+                <button id="check-${card.id}" class="btn-check ${isDone ? 'done' : ''}" onclick="marcarConcluido(${card.id})">
+                  ${isDone ? '✓ Revisado' : 'Marcar como lido'}
+                </button>
+              </div>
+            </article>
+          </div>
+        `;
+      }).join("");
+    }
+
+    renderStories();
+    renderFeed();
+    atualizarContador();
+  </script>
+</body>
+</html>
